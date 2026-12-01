@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bebidas del Valle · Catálogo</title>
+    <meta
+      name="description"
+      content="Catálogo demo de bebidas: gaseosas, cervezas, vinos, jugos, aguas y energizantes. Proyecto de práctica con HTML, Tailwind CSS y JavaScript."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Outfit", "Inter", "sans-serif"],
+            },
+            keyframes: {
+              "fade-up": {
+                "0%": { opacity: "0", transform: "translateY(14px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              "slide-in": {
+                "0%": { opacity: "0", transform: "translateX(-10px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+            },
+            animation: {
+              "fade-up": "fade-up 0.5s ease-out both",
+              "slide-in": "slide-in 0.35s ease-out both",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+
+  <body class="bg-stone-50 font-sans text-stone-800 antialiased">
+    <!-- ================= HEADER ================= -->
+    <header
+      class="sticky top-0 z-30 border-b border-stone-200/70 bg-stone-50/80 backdrop-blur-lg"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-xl shadow-lg shadow-orange-500/20"
+            aria-hidden="true"
+          >
+            🍹
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-lg font-bold tracking-tight text-stone-900"
+              >Bebidas del Valle</span
+            >
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-stone-400"
+              >Catamarca · Argentina</span
+            >
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm font-medium text-stone-600 md:flex">
+          <a href="#catalogo" class="transition hover:text-stone-900">Catálogo</a>
+          <a href="#catalogo" class="transition hover:text-stone-900">Categorías</a>
+          <a href="#footer" class="transition hover:text-stone-900">Contacto</a>
+        </nav>
+
+        <button
+          id="open-cart"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-stone-900/10 transition hover:bg-amber-600"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M2.25 3h1.5l.75 3m0 0 1.8 9.1a2.25 2.25 0 0 0 2.2 1.8h8.6a2.25 2.25 0 0 0 2.2-1.8l1.2-6.1H4.5Zm5.25 14.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm9 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+            />
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span
+            id="cart-count"
+            class="hidden absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold text-white ring-2 ring-stone-50"
+            >0</span
+          >
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="relative overflow-hidden">
+        <div
+          class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-amber-300/30 blur-3xl"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-rose-300/30 blur-3xl"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="relative mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:px-8"
+        >
+          <div class="max-w-2xl animate-fade-up">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-700"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              Envío sin cargo en Catamarca capital
+            </span>
+
+            <h1
+              class="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl"
+            >
+              Tu bebida favorita,<br class="hidden sm:block" />
+              <span
+                class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 bg-clip-text text-transparent"
+                >bien fría</span
+              >
+              y a un clic.
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+              Gaseosas, cervezas artesanales, vinos del NOA, jugos naturales,
+              aguas y energizantes. Elegí, sumá al carrito y listo.
+            </p>
+
+            <!-- Buscador -->
+            <div class="mt-8">
+              <label for="search" class="sr-only">Buscar bebidas</label>
+              <div class="relative max-w-xl">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"
+                  />
+                </svg>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Buscar por nombre o categoría…"
+                  autocomplete="off"
+                  class="w-full rounded-2xl border border-stone-200 bg-white py-4 pl-12 pr-4 text-sm text-stone-800 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+                />
+              </div>
+            </div>
+
+            <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-sm">
+              <div>
+                <dt class="text-stone-400">Productos</dt>
+                <dd class="font-display text-xl font-bold text-stone-900">19</dd>
+              </div>
+              <div>
+                <dt class="text-stone-400">Categorías</dt>
+                <dd class="font-display text-xl font-bold text-stone-900">6</dd>
+              </div>
+              <div>
+                <dt class="text-stone-400">Entrega</dt>
+                <dd class="font-display text-xl font-bold text-stone-900">24 h</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CATÁLOGO ================= -->
+      <section id="catalogo" class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col gap-5 rounded-3xl border border-stone-200/70 bg-white/70 p-4 shadow-sm backdrop-blur sm:p-5 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div class="flex flex-wrap gap-2" id="category-filters" role="group" aria-label="Filtrar por categoría"></div>
+
+          <div class="flex items-center gap-3">
+            <span id="result-count" class="text-sm font-medium text-stone-500"></span>
+            <label for="sort" class="sr-only">Ordenar por</label>
+            <select
+              id="sort"
+              class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-700 shadow-sm outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+            >
+              <option value="destacados">Destacados</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">Nombre (A-Z)</option>
+              <option value="rating">Mejor valorados</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          id="product-grid"
+          class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        ></div>
+
+        <div id="empty-state" class="hidden py-20 text-center">
+          <p class="text-5xl">🔎</p>
+          <h3 class="mt-4 font-display text-xl font-bold text-stone-900">
+            No encontramos esa bebida
+          </h3>
+          <p class="mt-2 text-stone-500">
+            Probá con otro nombre o volvé a ver todo el catálogo.
+          </p>
+          <button
+            id="reset-filters"
+            type="button"
+            class="mt-6 rounded-full bg-stone-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-600"
+          >
+            Ver todo el catálogo
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="footer" class="border-t border-stone-200 bg-white">
+      <div
+        class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8"
+      >
+        <div>
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-xl"
+              aria-hidden="true"
+              >🍹</span
+            >
+            <span class="font-display text-lg font-bold text-stone-900"
+              >Bebidas del Valle</span
+            >
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-500">
+            Proyecto demo de catálogo de bebidas, hecho con HTML, Tailwind CSS y
+            JavaScript puro. Parte de mi portfolio.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wide text-stone-900">
+            Categorías
+          </h4>
+          <ul class="mt-4 space-y-2 text-sm text-stone-500">
+            <li>Gaseosas y aguas</li>
+            <li>Cervezas artesanales</li>
+            <li>Vinos del NOA</li>
+            <li>Jugos naturales</li>
+            <li>Energizantes</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wide text-stone-900">
+            Contacto
+          </h4>
+          <ul class="mt-4 space-y-2 text-sm text-stone-500">
+            <li>Catamarca, Argentina</li>
+            <li>+54 383 436-8414</li>
+            <li>cristiancasas.homeoffice@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-100">
+        <div
+          class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-stone-400 sm:flex-row sm:px-6 lg:px-8"
+        >
+          <p>© <span id="year">2026</span> Bebidas del Valle · Demo educativa.</p>
+          <p>Los precios son de referencia y no representan una venta real.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= OVERLAY ================= -->
+    <div
+      id="overlay"
+      class="fixed inset-0 z-40 hidden bg-stone-900/40 backdrop-blur-sm"
+      aria-hidden="true"
+    ></div>
+
+    <!-- ================= CARRITO ================= -->
+    <aside
+      id="cart-panel"
+      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out"
+      aria-label="Carrito de compras"
+      aria-hidden="true"
+    >
+      <div class="flex items-center justify-between border-b border-stone-100 px-5 py-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-stone-900">Tu carrito</h2>
+          <p class="text-xs text-stone-400">Revisá antes de confirmar</p>
+        </div>
+        <button
+          id="close-cart"
+          type="button"
+          class="rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700"
+          aria-label="Cerrar carrito"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-4">
+        <div id="cart-empty" class="flex h-full flex-col items-center justify-center text-center">
+          <span class="text-5xl">🛒</span>
+          <p class="mt-4 font-display text-lg font-semibold text-stone-900">
+            Todavía no agregaste nada
+          </p>
+          <p class="mt-1 max-w-[220px] text-sm text-stone-500">
+            Elegí tus bebidas favoritas y van a aparecer acá.
+          </p>
+        </div>
+        <ul id="cart-items" class="space-y-3"></ul>
+      </div>
+
+      <div id="cart-footer" class="hidden border-t border-stone-100 px-5 py-5">
+        <div class="flex items-center justify-between text-sm text-stone-500">
+          <span>Subtotal</span>
+          <span id="cart-total" class="font-display text-2xl font-bold text-stone-900">$0</span>
+        </div>
+        <p class="mt-1 text-xs text-stone-400">Envío gratis en Catamarca capital.</p>
+        <button
+          id="checkout"
+          type="button"
+          class="mt-4 w-full rounded-2xl bg-stone-900 py-3.5 text-sm font-semibold text-white transition hover:bg-amber-600 active:scale-[0.99]"
+        >
+          Confirmar pedido
+        </button>
+        <button
+          id="clear-cart"
+          type="button"
+          class="mt-2 w-full rounded-2xl border border-stone-200 py-3 text-sm font-medium text-stone-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+        >
+          Vaciar carrito
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MODAL PRODUCTO ================= -->
+    <div
+      id="modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Detalle del producto"
+    >
+      <div class="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl animate-fade-up">
+        <button
+          id="close-modal"
+          type="button"
+          class="absolute right-3 top-3 z-10 rounded-full bg-white/80 p-2 text-stone-600 shadow-sm backdrop-blur transition hover:bg-white"
+          aria-label="Cerrar detalle"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-stone-900 px-5 py-3 text-sm font-medium text-white opacity-0 shadow-xl transition duration-300"
+    ></div>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
